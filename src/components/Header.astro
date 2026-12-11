@@ -1,0 +1,91 @@
+---
+import { site } from "../data/site";
+
+const nav = [
+    { href: "#about", label: "About" },
+    { href: "#experience", label: "Experience" },
+    { href: "#skills", label: "Skills" },
+    { href: "#contact", label: "Contact" },
+];
+---
+
+<header class="site-header">
+    <div class="wrap bar">
+        <a class="brand" href="/" aria-label={`${site.name}, home`}>
+            <span class="brand-name">{site.name}</span>
+            <span class="brand-role mono">{site.role}</span>
+        </a>
+
+        <nav aria-label="Sections">
+            <ul>
+                {nav.map((item) => (
+                    <li>
+                        <a href={item.href}>{item.label}</a>
+                    </li>
+                ))}
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<style>
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: color-mix(in srgb, var(--paper) 88%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .bar {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        height: 4rem;
+    }
+
+    .brand {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+        text-decoration: none;
+        margin-right: auto;
+    }
+
+    .brand-name {
+        font-family: var(--serif);
+        font-size: 1.25rem;
+        font-weight: 500;
+    }
+
+    .brand-role {
+        color: var(--muted);
+    }
+
+    nav ul {
+        display: flex;
+        gap: 1.75rem;
+        list-style: none;
+    }
+
+    nav a {
+        font-size: 0.9375rem;
+        color: var(--ink-2);
+        text-decoration: none;
+    }
+
+    nav a:hover {
+        color: var(--accent);
+    }
+
+    @media (max-width: 760px) {
+        .brand-role {
+            display: none;
+        }
+
+        nav {
+            display: none;
+        }
+    }
+</style>
