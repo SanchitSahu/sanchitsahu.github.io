@@ -1,0 +1,108 @@
+---
+import SectionHead from './SectionHead.astro';
+---
+
+<section id="about" class="section">
+  <div class="wrap">
+    <SectionHead num="01" label="About" title="Thirteen years of shipping, from the screen to the server." />
+
+    <div class="cols">
+      <div class="body">
+        <p class="first">
+          For the last several years I’ve worked on Smartapp, a work-automation platform for infrastructure projects.
+          I was the primary engineer on LiveLink, its built-in video meeting product, and grew it from a scheduling
+          tool into a full meeting platform: live transcription, multi-language captions, and AI-generated summaries
+          and action items that sync to every participant in real time.
+        </p>
+        <p>
+          More recently I’ve been building AI agent tooling: Model Context Protocol (MCP) servers in Python that let
+          the platform’s assistant schedule meetings, recall past discussions through semantic search, manage
+          follow-ups and work with maps, backed by a BigQuery and Vertex AI meeting-data warehouse.
+        </p>
+        <p>
+          Before that I spent five years at SoluLab, growing from Senior Developer to Tech Lead to Principal Engineer
+          as the company grew from about ten people to sixty. I was the person teams came to when something was stuck,
+          and I moved the company onto AWS.
+        </p>
+        <p>
+          After years of broad leadership, I chose to go deep on one large product and own features from design to
+          production. That’s the work I enjoy most.
+        </p>
+      </div>
+
+      <aside class="aside">
+        <h3 class="mono">Looking for</h3>
+        <p>Senior individual-contributor roles, remote. Happy to lead when the team needs it.</p>
+
+        <h3 class="mono">Good at</h3>
+        <ul>
+          <li>Owning a feature from design to production</li>
+          <li>Real-time and collaborative systems</li>
+          <li>Wiring AI into real products</li>
+          <li>Untangling bugs across web, mobile and back-end</li>
+          <li>Unblocking and mentoring engineers</li>
+        </ul>
+
+        <h3 class="mono">Off the clock</h3>
+        <p>Music, gaming, and building small mobile games for fun.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+
+  .body {
+    max-width: 40rem;
+    color: var(--ink-2);
+  }
+
+  .first::first-letter {
+    float: left;
+    font-family: var(--serif);
+    font-size: 4.1rem;
+    line-height: 0.85;
+    padding: 0.35rem 0.6rem 0 0;
+    color: var(--accent);
+  }
+
+  .aside {
+    border-top: 2px solid var(--ink);
+    padding-top: 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .aside h3 {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .aside h3:first-child {
+    margin-top: 0;
+  }
+
+  .aside ul {
+    list-style: none;
+  }
+
+  .aside li {
+    padding: 0.35rem 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  @media (max-width: 860px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

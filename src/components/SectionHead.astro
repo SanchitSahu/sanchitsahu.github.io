@@ -1,0 +1,38 @@
+---
+interface Props {
+  num: string;
+  label: string;
+  title: string;
+}
+
+const { num, label, title } = Astro.props;
+---
+
+<div class="head">
+  <p class="kicker mono"><span class="num">{num}</span> {label}</p>
+  <h2>{title}</h2>
+</div>
+
+<style>
+  .head {
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+  }
+
+  .kicker {
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .num {
+    color: var(--accent);
+    margin-right: 0.5rem;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    max-width: 22ch;
+  }
+</style>
