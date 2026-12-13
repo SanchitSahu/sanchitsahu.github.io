@@ -1,0 +1,204 @@
+---
+import SectionHead from './SectionHead.astro';
+import { jobs } from '../data/experience';
+---
+
+<section id="experience" class="section">
+  <div class="wrap">
+    <SectionHead num="02" label="Experience" title="Where I’ve worked." />
+
+    <ol class="jobs">
+      {jobs.map((job) => (
+        <li class="job">
+          <div class="meta">
+            <p class="dates mono">{job.dates}</p>
+            <p class="place">{job.location}</p>
+          </div>
+
+          <div class="detail">
+            <h3>
+              {job.url ? <a href={job.url} target="_blank" rel="noopener">{job.company}</a> : job.company}
+            </h3>
+            {job.note && <p class="note">{job.note}</p>}
+
+            {job.roles.map((role) => (
+              <div class="role">
+                <p class="title">
+                  {role.title}
+                  {role.dates && <span class="mono">{role.dates}</span>}
+                </p>
+                <ul class="points">
+                  {role.points.map((point) => <li>{point}</li>)}
+                </ul>
+              </div>
+            ))}
+
+            {job.clients && (
+              <div class="clients">
+                <p class="mono label">Selected client work</p>
+                <ul>
+                  {job.clients.map((c) => (
+                    <li><strong>{c.name}</strong> {c.what}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <ul class="tags" aria-label="Technologies">
+              {job.tags.map((tag) => <li class="mono">{tag}</li>)}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <p class="more">
+      Full details, client projects and dates are in my <a href="/Sanchit_Sahu_Resume.pdf" target="_blank" rel="noopener">résumé (PDF)</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .jobs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .job {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .job:first-child {
+    border-top: 2px solid var(--ink);
+  }
+
+  .dates {
+    color: var(--accent);
+    margin: 0 0 0.25rem;
+  }
+
+  .place {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  h3 {
+    font-size: clamp(1.6rem, 3vw, 2rem);
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  .note {
+    color: var(--muted);
+    font-style: italic;
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .role {
+    margin-top: 1.5rem;
+  }
+
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .title .mono {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .points {
+    list-style: none;
+    max-width: 44rem;
+  }
+
+  .points li {
+    position: relative;
+    padding-left: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--ink-2);
+  }
+
+  .points li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+  }
+
+  .clients {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--paper-2);
+    max-width: 44rem;
+  }
+
+  .clients .label {
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .clients ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 1.5rem;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  .clients strong {
+    color: var(--ink);
+    font-weight: 600;
+    margin-right: 0.25rem;
+  }
+
+  .tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .tags li {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--rule);
+    color: var(--ink-2);
+    font-size: 0.75rem;
+  }
+
+  .more {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 760px) {
+    .job {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .clients ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

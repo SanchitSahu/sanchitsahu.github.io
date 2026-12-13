@@ -1,0 +1,105 @@
+---
+import SectionHead from './SectionHead.astro';
+import { skills, education, spoken } from '../data/skills';
+---
+
+<section id="skills" class="section">
+  <div class="wrap">
+    <SectionHead num="03" label="Skills" title="The toolkit." />
+
+    <dl class="skills">
+      {skills.map((s) => (
+        <div class="row">
+          <dt class="mono">{s.group}</dt>
+          <dd>{s.items.join(' · ')}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="extra">
+      <div>
+        <h3 class="mono">Education</h3>
+        {education.map((e) => (
+          <p>
+            <strong>{e.title}</strong><br />
+            {e.place}<br />
+            <span class="mono muted">{e.dates}</span>
+          </p>
+        ))}
+      </div>
+      <div>
+        <h3 class="mono">Languages</h3>
+        <p>{spoken}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills {
+    margin: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  dt {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.75rem;
+    padding-top: 0.3rem;
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+
+  .extra {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  .extra h3 {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .extra strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  @media (max-width: 760px) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+
+    .extra {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
