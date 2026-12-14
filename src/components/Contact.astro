@@ -1,0 +1,57 @@
+---
+import SectionHead from './SectionHead.astro';
+import { site } from '../data/site';
+---
+
+<section id="contact" class="section contact">
+  <div class="wrap">
+    <SectionHead num="04" label="Contact" title="Let’s build something." />
+
+    <p class="intro">
+      Hiring for a senior engineer, or working on something where real-time, AI or a messy legacy codebase is part of
+      the job? Email is the fastest way to reach me.
+    </p>
+
+    <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+
+    <ul class="links">
+      <li><a href={site.links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      <li><a href={site.links.github} target="_blank" rel="noopener">GitHub ↗</a></li>
+      <li><a href={site.resume} target="_blank" rel="noopener">Résumé (PDF) ↗</a></li>
+    </ul>
+
+    <p class="where mono">{site.location} · {site.timezone} · Working remotely with teams in any timezone</p>
+  </div>
+</section>
+
+<style>
+  .intro {
+    max-width: 36rem;
+    color: var(--ink-2);
+    font-size: 1.125rem;
+  }
+
+  .email {
+    display: inline-block;
+    margin: 1.5rem 0 2rem;
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 5vw, 3.25rem);
+    line-height: 1.15;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--accent);
+    word-break: break-word;
+  }
+
+  .links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    font-weight: 500;
+  }
+
+  .where {
+    margin-top: 2.5rem;
+    color: var(--muted);
+  }
+</style>

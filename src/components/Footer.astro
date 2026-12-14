@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap row mono">
+    <span>© {year} {site.name}</span>
+    <span>Set in Newsreader &amp; IBM Plex · Built with Astro · Hosted on GitHub Pages</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 2px solid var(--ink);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 1.75rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+</style>
