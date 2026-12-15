@@ -1,6 +1,17 @@
 <button class="theme-toggle mono" type="button" aria-label="Switch colour theme">
-  <span class="when-light">Dark</span>
-  <span class="when-dark">Light</span>
+  <span class="when-light">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+    Dark
+  </span>
+  <span class="when-dark">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </svg>
+    Light
+  </span>
 </button>
 
 <script>
@@ -29,12 +40,29 @@
     color: var(--accent);
   }
 
+  .when-light,
+  .when-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .icon {
+    width: 0.95em;
+    height: 0.95em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
   .when-dark {
     display: none;
   }
 
   :global(:root[data-theme='dark']) .when-dark {
-    display: inline;
+    display: inline-flex;
   }
 
   :global(:root[data-theme='dark']) .when-light {

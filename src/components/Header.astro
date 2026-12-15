@@ -54,6 +54,11 @@ const nav = [
     margin-right: auto;
   }
 
+  .brand-name,
+  .brand-role {
+    white-space: nowrap;
+  }
+
   .brand-name {
     font-family: var(--serif);
     font-size: 1.25rem;
@@ -78,6 +83,32 @@ const nav = [
 
   nav a:hover {
     color: var(--accent);
+  }
+
+  /* Tablet: not enough room for name, role, nav and toggle on one row,
+     so the role sits under the name instead of wrapping. */
+  @media (max-width: 1000px) {
+    .bar {
+      gap: 1.5rem;
+    }
+
+    .brand {
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .brand-name {
+      font-size: 1.125rem;
+      line-height: 1.2;
+    }
+
+    .brand-role {
+      font-size: 0.75rem;
+    }
+
+    nav ul {
+      gap: 1.25rem;
+    }
   }
 
   @media (max-width: 760px) {
