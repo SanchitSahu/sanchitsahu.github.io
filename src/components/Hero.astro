@@ -132,6 +132,11 @@ import { site } from '../data/site';
     mix-blend-mode: multiply;
   }
 
+  :global(:root[data-theme='dark']) .portrait img {
+    mix-blend-mode: normal;
+    filter: grayscale(0.2) brightness(0.92);
+  }
+
   .portrait figcaption {
     margin-top: 0.6rem;
     color: var(--muted);

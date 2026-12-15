@@ -1,0 +1,43 @@
+<button class="theme-toggle mono" type="button" aria-label="Switch colour theme">
+  <span class="when-light">Dark</span>
+  <span class="when-dark">Light</span>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  button?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('theme', next);
+  });
+</script>
+
+<style>
+  .theme-toggle {
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    color: var(--ink-2);
+    padding: 0.3rem 0.65rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .when-dark {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .when-dark {
+    display: inline;
+  }
+
+  :global(:root[data-theme='dark']) .when-light {
+    display: none;
+  }
+</style>
