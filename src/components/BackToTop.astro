@@ -9,7 +9,7 @@
 
   if (toTop) {
     // Show the button once the reader is well past the first screen.
-    const update = () => toTop.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.8);
+    const update = () => toTop.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.2);
     window.addEventListener('scroll', update, { passive: true });
     update();
 
