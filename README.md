@@ -1,9 +1,9 @@
 # sanchitsahu.github.io
 
 Personal portfolio of **Sanchit Sahu**, senior software engineer.
-Live at **https://sanchitsahu.github.io**
+Live at **https://sanchitsahu.com**
 
-Built with [Astro](https://astro.build) as a fully static site and deployed to GitHub Pages by a GitHub Actions workflow on every push to `main`.
+Built with [Astro](https://astro.build) as a fully static site and deployed to GitHub Pages by a GitHub Actions workflow on every push to `main`. The custom domain is set in the repo under **Settings → Pages → Custom domain**.
 
 ## Design
 

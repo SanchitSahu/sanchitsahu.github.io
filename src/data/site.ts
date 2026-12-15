@@ -6,7 +6,7 @@ export const site = {
     timezone: "IST, UTC+5:30",
     status: "Open to senior remote roles",
     email: "sanchit.sahu03@gmail.com",
-    url: "https://sanchitsahu.github.io",
+    url: "https://sanchitsahu.com",
     resume: "/Sanchit_Sahu_Resume.pdf",
     photo: "/sanchit.jpg",
     since: 2014,
