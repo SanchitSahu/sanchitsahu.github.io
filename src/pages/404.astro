@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base title="Page not found · Sanchit Sahu">
+  <Header />
+  <main id="main" class="wrap missing">
+    <p class="mono code">404</p>
+    <h1>This page doesn’t exist.</h1>
+    <p>The link may be old, or there may be a typo in the address.</p>
+    <a class="btn btn-solid" href="/">Back to the home page</a>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .missing {
+    min-height: 60vh;
+    padding-block: 6rem;
+  }
+
+  .code {
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: var(--ink-2);
+    margin-bottom: 2rem;
+  }
+</style>
